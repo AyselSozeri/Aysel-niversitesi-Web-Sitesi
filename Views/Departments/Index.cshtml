@@ -1,0 +1,46 @@
+@model IEnumerable<AyselUniversitesi.Models.Department>
+
+@{
+    ViewData["Title"] = "Bölüm Arama";
+}
+
+<div class="container my-5">
+    <h2 class="text-success fw-bold mb-4">Bölüm Arama</h2>
+
+    <form class="row g-2 mb-4" method="get" action="/Departments">
+        <div class="col-md-8">
+            <input type="text"
+                   name="q"
+                   value="@ViewBag.Query"
+                   class="form-control"
+                   placeholder="Örn: Diş Hekimliği, Hemşirelik, Yazılım Mühendisliği" />
+        </div>
+        <div class="col-md-4 d-flex">
+            <button type="submit" class="btn btn-success ms-md-2 w-100">Ara</button>
+        </div>
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var dept in Model)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">@dept.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">@dept.Faculty</h6>
+                            <p class="card-text">@dept.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Aradığınız kritere uygun bölüm bulunamadı.
+        </div>
+    }
+</div>

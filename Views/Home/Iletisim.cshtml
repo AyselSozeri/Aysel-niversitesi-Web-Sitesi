@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container my-5">
+    <h2 class="text-success fw-bold mb-4">İletişim</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5>Adres</h5>
+            <p>Kocaeli Sağlık ve Teknoloji Üniversitesi<br />
+               İzmit / KOCAELİ, Türkiye</p>
+
+            <h5>Telefon</h5>
+            <p>0262 999 80 85</p>
+
+            <h5>E-posta</h5>
+            <p>info@kocaelisaglik.edu.tr</p>
+        </div>
+
+        <div class="col-md-6">
+            <h5>Bize Ulaşın</h5>
+            <form>
+                <div class="mb-3">
+                    <label for="adSoyad" class="form-label">Ad Soyad</label>
+                    <input type="text" class="form-control" id="adSoyad" required />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">E-posta</label>
+                    <input type="email" class="form-control" id="email" required />
+                </div>
+                <div class="mb-3">
+                    <label for="mesaj" class="form-label">Mesaj</label>
+                    <textarea class="form-control" id="mesaj" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h5>Konum</h5>
+        <iframe src="https://www.google.com/maps?q=Kocaeli%20Sa%C4%9Fl%C4%B1k%20ve%20Teknoloji%20%C3%9Cniversitesi&output=embed"
+                width="100%" height="300" style="border:0;" allowfullscreen></iframe>
+    </div>
+</div>

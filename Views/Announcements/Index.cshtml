@@ -1,0 +1,38 @@
+@model IEnumerable<AyselUniversitesi.Models.Announcement>
+
+<div class="container my-5">
+    <h2 class="text-success fw-bold mb-3">Duyuru Listesi</h2>
+
+    <a href="/Announcements/Create" class="btn btn-success mb-3">+ Yeni Duyuru Ekle</a>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-success">
+                <tr>
+                    <th>Başlık</th>
+                    <th>İçerik</th>
+                    <th>Tarih</th>
+                    <th style="width:100px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Content</td>
+                        <td>@item.Date.ToShortDateString()</td>
+                        <td>
+                            <a href="/Announcements/Delete/@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Henüz duyuru bulunmuyor.</div>
+    }
+</div>

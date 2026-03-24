@@ -1,0 +1,600 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kocaeli Sağlık ve Teknoloji Üniversitesi</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="icon" href="~/images/logo.png" type="image/png" />
+
+    <style>
+        /* GEÇİŞ ANİMASYONU (yumuşak renk geçişleri) */
+        * {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* ÜST BANT */
+        .topbar {
+            background-color: #00723f;
+            color: #fff;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+        .topbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #003c2e;
+        }
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .dropdown-item:hover {
+            text-decoration: underline;
+        }
+
+        /* DROPDOWN */
+        .dropdown-menu {
+            background-color: #004534;
+            border: none;
+        }
+        .dropdown-item {
+            color: #fff;
+        }
+        .dropdown-item:hover {
+            background-color: #00723f;
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #003c2e;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        /* ANA İÇERİK */
+        main {
+            padding: 30px 0;
+        }
+
+        /* 🌙 Karanlık Mod (Dark Mode) */
+        .dark-mode {
+            background-color: #0e1613;
+            color: #e9f8ed;
+        }
+
+        /* Navbar & Topbar */
+        .dark-mode .navbar {
+            background-color: #1b2b26 !important;
+        }
+        .dark-mode .topbar {
+            background-color: #224236;
+            color: #cde9d8;
+        }
+        .dark-mode footer {
+            background-color: #1b2b26;
+            color: #aee9c3;
+        }
+
+        /* Dropdown (Dark Mode) */
+        .dark-mode .dropdown-menu {
+            background-color: #243830;
+        }
+        .dark-mode .dropdown-item:hover {
+            background-color: #3e5e4e;
+        }
+
+        /* 🌿 Yeşil vurgu ve buton stilleri */
+        .dark-mode a,
+        .dark-mode .nav-link {
+            color: #9af7b5 !important;
+        }
+        .dark-mode a:hover {
+            color: #5de68f !important;
+        }
+
+        /* Dark Mode Toggle Butonu */
+        #darkModeToggle {
+            border: 1px solid #fff;
+            color: #fff;
+            transition: 0.3s;
+        }
+        #darkModeToggle:hover {
+            background-color: #00b16a;
+            color: #fff;
+            border-color: #00b16a;
+        }
+
+        .dark-mode #darkModeToggle {
+            border: 1px solid #aee9c3;
+            color: #aee9c3;
+        }
+        .dark-mode #darkModeToggle:hover {
+            background-color: #aee9c3;
+            color: #0e1613;
+        }
+
+        /* 🔼 Yukarı çık butonu */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            font-size: 20px;
+            line-height: 38px;
+            text-align: center;
+            z-index: 999;
+        }
+
+        /* MEGA MENU (Akademik) */
+        .mega-menu {
+            min-width: 600px;
+            background-color: #004534;
+            border: none;
+        }
+
+        .mega-menu .row {
+            margin: 0;
+        }
+
+        .mega-menu h6 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #9af7b5;
+            margin-bottom: 8px;
+        }
+
+        .mega-menu .list-unstyled {
+            margin: 0;
+            padding: 0;
+        }
+
+        .mega-menu .list-unstyled li a {
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            padding: 3px 0;
+            font-size: 14px;
+        }
+
+        .mega-menu .list-unstyled li a:hover {
+            color: #9af7b5;
+            text-decoration: underline;
+        }
+
+        /* Mobilde tam genişlik */
+        @@media (max-width: 991.98px) {
+            .mega-menu {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="fade-in">
+    <!-- Üst bilgi alanı -->
+    <div class="topbar text-center d-flex justify-content-center align-items-center">
+        <span>📞 0262 999 80 85 | ✉️ info@kocaelisaglik.edu.tr</span>
+        <span id="clock" class="ms-3 fw-bold"></span>
+        <span id="weather" class="ms-3 fw-bold"></span>
+        <span id="libraryStatus" class="ms-3 fw-bold"></span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <img src="~/images/logo.png" alt="KOSTÜ Logo" width="40" class="me-2" />
+                KOCAELİ SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- ÜNİVERSİTEMİZ dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="uniMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Üniversitemiz
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="uniMenu">
+                            <li><a class="dropdown-item" href="/Home/Hakkimizda">Hakkımızda</a></li>
+                            <li><a class="dropdown-item" href="/Home/Misyon">Misyon</a></li>
+                            <li><a class="dropdown-item" href="/Home/Vizyon">Vizyon</a></li>
+                            <li><a class="dropdown-item" href="/Home/Rektorluk">Rektörlük</a></li>
+                            <li><a class="dropdown-item" href="/Home/SanalTur">360° Sanal Tur</a></li>
+
+                        </ul>
+                    </li>
+
+                    <!-- AKADEMİK MEGA MENU -->
+                    <li class="nav-item dropdown mega-dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           id="akademikMenu"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Akademik
+                        </a>
+
+                        <div class="dropdown-menu mega-menu p-3" aria-labelledby="akademikMenu">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6>Sağlık Programları</h6>
+                                    <ul class="list-unstyled">
+                                        <li><a href="/Academic/DisHekimligi">Diş Hekimliği</a></li>
+                                        <li><a href="#">Hemşirelik</a></li>
+                                        <li><a href="#">Fizyoterapi ve Rehabilitasyon</a></li>
+                                        <li><a href="#">Sağlık Yönetimi</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Mühendislik</h6>
+                                    <ul class="list-unstyled">
+                                        <li><a href="#">Yazılım Mühendisliği</a></li>
+                                        <li><a href="#">Bilgisayar Mühendisliği</a></li>
+                                        <li><a href="#">Endüstri Mühendisliği</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Diğer</h6>
+                                    <ul class="list-unstyled">
+                                        <li><a href="#">Hazırlık Programları</a></li>
+                                        <li><a href="#">Enstitüler</a></li>
+                                        <li><a href="#">Yüksekokullar</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="/Home/Idari">İdari</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Ogrenci">Öğrenci</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Araştırma</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Iletisim">İletişim</a></li>
+                </ul>
+
+                <!-- 🌙 Açık / Koyu Mod Butonu -->
+                <button id="darkModeToggle" class="btn btn-outline-light ms-3">
+                    🌙
+                </button>
+
+                <!-- Mini Bölüm Arama -->
+                <form class="d-flex ms-3" action="/Departments" method="get">
+                    <input class="form-control form-control-sm"
+                           type="search"
+                           name="q"
+                           placeholder="Bölüm ara..." />
+                    <button class="btn btn-success ms-2 px-5 py-2" type="submit" style="font-size:16px; border-radius:10px;">
+                        Ara
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sayfa içeriği -->
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+
+    <!-- 💬 Chatbot Toggle Butonu -->
+    <button id="chatbotToggle" class="chatbot-toggle-btn" type="button">
+        💬
+    </button>
+
+    <!-- 💬 Chatbot Penceresi -->
+    <div id="chatbotWindow" class="chatbot-window d-flex">
+        <div class="chatbot-header">
+            <h6>KOSTÜ Asistan</h6>
+            <button id="chatbotClose" class="btn btn-sm btn-light">✖</button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-body">
+            <div class="chat-msg bot">
+                <div class="chat-bubble bot">
+                    Merhaba 👋 Ben KOSTÜ bilgi asistanıyım.<br />
+                    Bana şunları sorabilirsin:
+                    <div class="chatbot-suggestion">
+                        • bölümler<br />
+                        • iletişim / telefon<br />
+                        • kütüphane saatleri<br />
+                        • kampüs nerede<br />
+                        • fakülteler
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input id="chatbotInput" type="text" class="form-control form-control-sm" placeholder="Sorunuzu yazın..." />
+            <button id="chatbotSend" class="btn btn-success btn-sm" type="button">Gönder</button>
+        </div>
+    </div>
+
+
+    <!-- 🔼 Yukarı Çık Butonu -->
+    <button id="scrollTopBtn" class="btn btn-success">
+        ↑
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        © @DateTime.Now.Year Kocaeli Sağlık ve Teknoloji Üniversitesi | Tüm Hakları Saklıdır.
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Akademik mega menü: desktop'ta hover ile aç/kapa -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const akademikToggle = document.getElementById('akademikMenu');
+            const akademikParent = document.querySelector('.mega-dropdown');
+
+            if (akademikToggle && akademikParent && window.innerWidth >= 992) {
+                const dd = new bootstrap.Dropdown(akademikToggle);
+
+                akademikParent.addEventListener('mouseenter', () => dd.show());
+                akademikParent.addEventListener('mouseleave', () => dd.hide());
+            }
+        });
+    </script>
+
+    <!-- Saat -->
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const daysOfWeek = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+            const dayName = daysOfWeek[now.getDay() - 1] || 'Pazar';
+
+            document.getElementById('clock').textContent =
+                `${day}.${month}.${year} ${dayName} | ${hours}:${minutes}:${seconds}`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+    <!-- 🌗 Dark Mode Script -->
+    <script>
+        const toggleButton = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            toggleButton.textContent = '☀️';
+        }
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                toggleButton.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                toggleButton.textContent = '🌙';
+            }
+        });
+    </script>
+
+    <!-- Yukarı Çık Butonu Script -->
+    <script>
+        const scrollBtn = document.getElementById("scrollTopBtn");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 200) {
+                scrollBtn.style.display = "block";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        });
+
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+
+    <!-- Hava Durumu -->
+    <script>
+        async function getWeather() {
+            const apiKey = "bd468360f3c28569e959901a792199d9";
+            const city = "Izmit";
+
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=tr`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                const temp = Math.round(data.main.temp);
+                const desc = data.weather[0].description;
+
+                document.getElementById("weather").textContent =
+                    `| 🌡️ ${temp}°C ${desc}`;
+            }
+            catch (err) {
+                document.getElementById("weather").textContent = "| Veri alınamadı";
+            }
+        }
+
+        getWeather();
+        setInterval(getWeather, 600000);
+    </script>
+
+    <!-- Kütüphane Durumu -->
+    <script>
+        function updateLibraryStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0: Pazar, 1: Pazartesi ...
+            const hour = now.getHours();
+
+            const openHour = 8;
+            const closeHour = 20;
+
+            let statusText = "";
+
+            if (day === 0 || day === 6) {
+                statusText = "❌ Kütüphane Kapalı (Hafta Sonu)";
+            }
+            else {
+                if (hour >= openHour && hour < closeHour) {
+                    statusText = "✔️ Kütüphane Açık";
+                } else {
+                    statusText = "❌ Kütüphane Kapalı";
+                }
+            }
+
+            document.getElementById("libraryStatus").textContent = `| ${statusText}`;
+        }
+
+        updateLibraryStatus();
+        setInterval(updateLibraryStatus, 60000);
+    </script>
+
+    <!-- 💬 Chatbot Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const toggleBtn   = document.getElementById('chatbotToggle');
+        const closeBtn    = document.getElementById('chatbotClose');
+        const windowEl    = document.getElementById('chatbotWindow');
+        const messagesEl  = document.getElementById('chatbotMessages');
+        const inputEl     = document.getElementById('chatbotInput');
+        const sendBtn     = document.getElementById('chatbotSend');
+
+        if (!toggleBtn || !closeBtn || !windowEl || !messagesEl || !inputEl || !sendBtn) {
+            // ID'lerden biri yoksa sessizce çık
+            return;
+        }
+
+        function toggleChat() {
+            if (windowEl.style.display === 'flex') {
+                windowEl.style.display = 'none';
+            } else {
+                windowEl.style.display = 'flex';
+                setTimeout(() => inputEl.focus(), 100);
+            }
+        }
+
+        function addMessage(text, from) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('chat-msg', from);
+
+            const bubble = document.createElement('div');
+            bubble.classList.add('chat-bubble', from === 'bot' ? 'bot' : 'user');
+            bubble.innerHTML = text;
+
+            msgDiv.appendChild(bubble);
+            messagesEl.appendChild(msgDiv);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function getBotResponse(userText) {
+            const t = userText.toLowerCase();
+
+            // Bölümler
+            if (t.includes('bölüm') || t.includes('program')) {
+                return "Üniversitemizde başlıca programlar: Diş Hekimliği, Hemşirelik, Fizyoterapi ve Rehabilitasyon, Sağlık Yönetimi, Yazılım Mühendisliği, Bilgisayar Mühendisliği, Endüstri Mühendisliği gibi bölümler bulunmaktadır.";
+            }
+
+            // İletişim / Telefon / Mail
+            if (t.includes('telefon') || t.includes('iletişim') || t.includes('mail') || t.includes('e-posta') || t.includes('eposta')) {
+                return "İletişim bilgilerimiz:<br/>📞 0262 999 80 85<br/>✉️ info@kocaelisaglik.edu.tr<br/>📍 İzmit / Kocaeli";
+            }
+
+            // Kütüphane
+            if (t.includes('kütüphane') || t.includes('kitap')) {
+                return "Kütüphane çalışma saatleri hafta içi 08:00 - 20:00 arasındadır. Hafta sonları kapalıdır. Detaylı bilgi için kütüphane sayfasını ziyaret edebilirsiniz.";
+            }
+
+            // Kampüs nerede
+            if (t.includes('kampüs') || t.includes('nerede') || t.includes('adres')) {
+                return "Kampüsümüz İzmit / Kocaeli'de yer almaktadır. 360° Sanal Tur sayfasından kampüsü sanal olarak gezebilirsin.";
+            }
+
+            // Fakülteler / akademik yapı
+            if (t.includes('fakülte') || t.includes('fakulte') || t.includes('akademik')) {
+                return "Başlıca fakültelerimiz: Sağlık Bilimleri Fakültesi, Diş Hekimliği Fakültesi, Mühendislik ve Doğa Bilimleri Fakültesi ve ilgili enstitü/yüksekokullardır.";
+            }
+
+            // Saat
+            if ((t.includes('saat') && t.includes('kaç')) || t.includes('şu an saat')) {
+                const now = new Date();
+                return "Şu anki sistem saati: " + now.toLocaleTimeString('tr-TR');
+            }
+
+            // Hava durumu
+            if (t.includes('hava') || t.includes('sıcaklık')) {
+                const weatherEl = document.getElementById('weather');
+                const w = weatherEl ? weatherEl.textContent : '';
+                return "Güncel hava durumu üst barda gösterilmektedir." + (w ? "<br/>Şu an: " + w : "");
+            }
+
+            // Varsayılan cevap
+            return "Bu konuda detaylı bir cevabım yok ama üniversitemizle ilgili genel konularda yardımcı olabilirim. Örneğin:<br/>• \"bölümler\"<br/>• \"kütüphane\"<br/>• \"iletişim\"<br/>• \"kampüs nerede\"";
+        }
+
+        function handleSend() {
+            const text = (inputEl.value || '').trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            inputEl.value = '';
+
+            const response = getBotResponse(text);
+            setTimeout(() => {
+                addMessage(response, 'bot');
+            }, 200);
+        }
+
+        // Event'ler
+        toggleBtn.addEventListener('click', toggleChat);
+        closeBtn.addEventListener('click', () => {
+            windowEl.style.display = 'none';
+        });
+        sendBtn.addEventListener('click', handleSend);
+        inputEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSend();
+            }
+        });
+    });
+</script>
+
+
+
+    
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="text-center">
+    <img src="~/images/kostu-logo.png" alt="Logo" width="120" class="my-3" />
+
+    <h1 class="fw-bold text-success">Üniversitemiz Türk Üniversiteler Birliği’ne Katıldı</h1>
+
+    <p class="lead mt-3">
+        Kocaeli Sağlık ve Teknoloji Üniversitesi olarak eğitim, araştırma ve toplumsal katkı alanlarında
+        ulusal ve uluslararası işbirliklerimizi genişletmeye devam ediyoruz.
+    </p>
+</div>
+
+
+<!-- 🎞 Banner Slider (DEĞİŞMEDİ – ORİJİNAL HALİYLE) -->
+<div id="bannerCarousel" class="carousel slide my-5" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/banner1.jpg" class="d-block w-100" alt="KOSTÜ Banner 1">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Bilim ve Teknolojiyle Geleceğe</h5>
+                <p>Öğrencilerimize yenilikçi bir öğrenme deneyimi sunuyoruz.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/images/banner2.jpg" class="d-block w-100" alt="KOSTÜ Banner 2">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Uluslararası İşbirlikleri</h5>
+                <p>Küresel ölçekte akademik ortaklıklar kuruyoruz.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/images/banner3.jpg" class="d-block w-100" alt="KOSTÜ Banner 3">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Modern Kampüs, Güçlü Akademik Kadro</h5>
+                <p>Yenilikçi altyapı ve uzman öğretim üyeleriyle geleceğe yön veriyoruz.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+
+<!-- 🎉 Yaklaşan Etkinlikler Bölümü (Slider'ın ALTINDA) -->
+<section class="events-section my-5">
+    <div class="container">
+        <h3 class="text-center events-title">Yaklaşan Etkinlikler</h3>
+
+        <div class="event-filters text-center mb-3">
+            <button class="btn btn-sm btn-outline-success active" data-filter="all">Tümü</button>
+            <button class="btn btn-sm btn-outline-success" data-filter="akademik">Akademik</button>
+            <button class="btn btn-sm btn-outline-success" data-filter="sosyal">Sosyal</button>
+            <button class="btn btn-sm btn-outline-success" data-filter="online">Online</button>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-4" data-category="akademik">
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">21</span>
+                        <span class="month">ARALIK</span>
+                    </div>
+                    <div class="event-body">
+                        <h5>Bilgi Teknolojileri Zirvesi</h5>
+                        <p>Yazılım, siber güvenlik ve yapay zeka alanlarında konferans.</p>
+                        <div class="event-meta">📍 Konferans Salonu</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-category="sosyal">
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">25</span>
+                        <span class="month">ARALIK</span>
+                    </div>
+                    <div class="event-body">
+                        <h5>Kampüs Tanışma Günü</h5>
+                        <p>Kulüp tanıtımları, müzik ve etkinlik alanları.</p>
+                        <div class="event-meta">📍 Açık Kampüs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-category="online">
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">03</span>
+                        <span class="month">OCAK</span>
+                    </div>
+                    <div class="event-body">
+                        <h5>Değişim Programları Semineri</h5>
+                        <p>Erasmus, Farabi ve yurtdışı eğitim bilgilendirmesi.</p>
+                        <div class="event-meta">💻 Zoom / Teams</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Filtre Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const filterButtons = document.querySelectorAll('.event-filters [data-filter]');
+        const eventCards = document.querySelectorAll('[data-category]');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                eventCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category === filter)
+                        ? '' : 'none';
+                });
+            });
+        });
+    });
+</script>

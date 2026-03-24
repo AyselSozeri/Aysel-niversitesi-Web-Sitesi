@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "360° Kampüs Sanal Tur";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold text-success mb-3">360° Kampüs Sanal Tur</h2>
+    <p class="mb-4">
+        Kampüsümüzü yakından keşfetmek için 360° sanal turumuza göz atabilirsiniz.
+        Aşağıdaki alanda görüntüyü fare ile sürükleyerek veya dokunarak etrafı gezebilirsiniz.
+    </p>
+
+    <!-- 16:9 oranlı responsive alan -->
+    <div class="ratio ratio-16x9 shadow rounded">
+        <!-- 👉 Buradaki src kısmını kendi 360° linkinle değiştireceksin -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!4v1764629708229!6m8!1m7!1sM3DMp-7TwszhfJziWyBAeQ!2m2!1d40.69824101675326!2d29.88457624973899!3f356.9281656465204!4f2.316920047039403!5f0.7820865974627469" 
+            allowfullscreen 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <p class="mt-3 text-muted">
+        Not: Bu alan şu anda örnek bir 360° embed bağlantısıyla ayarlanmıştır.
+        Kendi kampüsünüzün 360° görüntüsünü Google Maps, YouTube 360° veya başka bir platformdan
+        ekleyebilirsiniz.
+    </p>
+</div>
