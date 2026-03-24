@@ -1,0 +1,431 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+.carousel-caption {
+    background-color: rgba(0, 60, 46, 0.6);
+    border-radius: 8px;
+    padding: 10px;
+}
+.list-group-item:hover {
+    background-color: #e6f4ea;
+}
+.card img {
+    height: 200px;
+    object-fit: cover;
+}
+/* 🌙 Karanlık Mod Renkleri */
+.dark-mode {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+/* Navbar koyu mod uyumu */
+.dark-mode .navbar {
+    background-color: #222 !important;
+}
+
+/* Butonlar */
+.dark-mode .btn {
+    border-color: #f5f5f5;
+    color: #f5f5f5;
+}
+
+.dark-mode .btn:hover {
+    background-color: #f5f5f5;
+    color: #121212;
+}
+
+/* Linkler */
+.dark-mode a {
+    color: #9ad98e;
+}
+
+/* Sayfa Geçişi Efekti */
+        body.fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+/* 🔄 Tema ikon dönüş animasyonu */
+@keyframes rotateIcon {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.icon-rotate {
+    animation: rotateIcon 0.6s ease;
+}        
+
+
+/* 🌄 Arka plan geçişi */
+body {
+    background-color: #ffffff;
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+/* 🌃 Koyu modda arka plan rengi */
+.dark-mode {
+    background-color: #0f1f18;
+    color: #e5f8eb;
+}
+
+/* Ek olarak içerik alanına yumuşak geçiş efekti */
+main {
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+.dark-mode main {
+    background-color: #142820;
+    color: #d8f5de;
+}
+.navbar, footer {
+    transition: background-color 0.8s ease;
+}
+body {
+    background-color: #f7fff9; /* açık yeşilimsi ton */
+}
+
+/* 🔼 Yukarı Çık Butonu */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none;
+    background-color: #00723f;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 9999;
+}
+
+#scrollTopBtn:hover {
+    transform: scale(1.1);
+    background-color: #005e35;
+}
+ #clock {
+    color: #eaffea;
+    font-weight: 600;
+    font-size: 14px;
+}
+.dark-mode #clock {
+    color: #d4fcd4;
+}
+#weather {
+    color: #eaffea;
+    font-weight: 600;
+    font-size: 14px;
+}
+.dark-mode #weather {
+    color: #d4fcd4;
+}
+
+#libraryStatus {
+    color: #eaffea;
+}
+
+.dark-mode #libraryStatus {
+    color: #d4fcd4;
+}
+
+
+/* MEGA MENU (Akademik) */
+.mega-menu {
+    min-width: 550px;
+    background-color: #004534;
+    border: none;
+}
+
+.mega-menu h6 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #9af7b5;
+    margin-bottom: 8px;
+}
+
+.mega-menu .list-unstyled li a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 3px 0;
+    font-size: 14px;
+}
+
+.mega-menu .list-unstyled li a:hover {
+    color: #9af7b5;
+    text-decoration: underline;
+}
+
+/* Mobilde tam genişlik */
+@media (max-width: 991.98px) {
+    .mega-menu {
+        min-width: 100%;
+    }
+}
+
+
+        /* CHATBOT (sağ alt köşe) */
+        .chatbot-toggle-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background-color: #00b16a;
+            color: #fff;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 150px;
+            right: 25px;
+            width: 320px;
+            max-height: 430px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .chatbot-header {
+            background-color: #00723f;
+            color: #fff;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h6 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .chatbot-body {
+            padding: 10px;
+            background-color: #f7f9f8;
+            flex: 1;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .chatbot-input-area {
+            padding: 8px;
+            border-top: 1px solid #e0e0e0;
+            background-color: #ffffff;
+            display: flex;
+            gap: 5px;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .chat-msg {
+            margin-bottom: 8px;
+            clear: both;
+        }
+
+        .chat-msg.bot {
+            text-align: left;
+        }
+
+        .chat-msg.user {
+            text-align: right;
+        }
+
+        .chat-bubble {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 12px;
+            max-width: 85%;
+        }
+
+        .chat-bubble.bot {
+            background-color: #e1f6ea;
+            color: #10452b;
+        }
+
+        .chat-bubble.user {
+            background-color: #00b16a;
+            color: #fff;
+        }
+
+        .chatbot-suggestion {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .dark-mode .chatbot-window {
+            background-color: #1b2b26;
+        }
+        .dark-mode .chatbot-body {
+            background-color: #0e1613;
+            color: #e9f8ed;
+        }
+        .dark-mode .chat-bubble.bot {
+            background-color: #214536;
+            color: #d9fbec;
+        }
+        .dark-mode .chat-bubble.user {
+            background-color: #00b16a;
+            color: #fff;
+        }
+
+
+
+                /* 🎉 Etkinlikler bölümü */
+        .events-section {
+            padding: 40px 0 50px 0;
+            background-color: #ffffff;
+        }
+
+        .events-title {
+            font-weight: 700;
+            color: #00663a;
+            margin-bottom: 20px;
+        }
+
+        .event-filters .btn {
+            margin: 0 5px 10px 5px;
+            border-radius: 20px;
+        }
+
+        .event-filters .btn.active {
+            background-color: #00b16a;
+            color: #fff;
+            border-color: #00b16a;
+        }
+
+        .event-card {
+            display: flex;
+            background-color: #f5fff9;
+            border-radius: 16px;
+            padding: 15px 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            height: 100%;
+        }
+
+        .event-date {
+            min-width: 64px;
+            max-width: 64px;
+            border-radius: 12px;
+            background-color: #00b16a;
+            color: #fff;
+            text-align: center;
+            padding: 6px 4px;
+            margin-right: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .event-date .day {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .event-body h5 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .event-body p {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .event-meta {
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* Dark mode uyumu */
+        .dark-mode .events-section {
+            background-color: #0e1613;
+        }
+
+        .dark-mode .event-card {
+            background-color: #1b2b26;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .dark-mode .event-body h5 {
+            color: #9af7b5;
+        }
+
+        .dark-mode .event-body p,
+        .dark-mode .event-meta {
+            color: #d6f4e4;
+        }
+
+        .dark-mode .event-filters .btn {
+            border-color: #9af7b5;
+            color: #9af7b5;
+        }
+
+        .dark-mode .event-filters .btn.active {
+            background-color: #9af7b5;
+            color: #0e1613;
+        }
+
+        
+
+
+
